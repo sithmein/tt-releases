@@ -26,7 +26,7 @@ Bedienungsanleitung, Stand November 2026 (Version 2.0)
 
 ## Installation und Start
 
-Der Generator wird als ZIP-Datei mit eigener Java-Laufzeit veröffentlicht, eine Java-Installation ist also nicht
+Der Generator wird als ZIP-Datei mit eigener Java-Laufzeitumgebung veröffentlicht, eine Java-Installation ist also nicht mehr
 nötig. Die ZIP-Datei für das eigene Betriebssystem (Windows, macOS, Linux) unter
 [Releases](https://github.com/sithmein/tt-releases/releases) herunterladen, entpacken und starten:
 
@@ -36,9 +36,6 @@ nötig. Die ZIP-Datei für das eigene Betriebssystem (Windows, macOS, Linux) unt
 
 Alternativ gibt es eine Jar-Datei, die ein installiertes Java 21 oder neuer braucht (Start mit Doppelklick oder
 `java -jar <Datei>.jar`).
-
-Die Onlineversion (Java Web Start) funktioniert durch Änderungen in Java praktisch nicht mehr; beschrieben wird hier nur
-die Offline-Version.
 
 ### Terminwünsche herunterladen
 
@@ -95,14 +92,14 @@ Hauptfenster angezeigt.
 - auf Wunsch („Verlauf der Strafpunkte“) ein Diagramm, wie sich die Strafpunkte des besten Plans im Lauf der Zeit
   entwickelt haben.
 
-**Rechts** sind Detailinformationen über die Verletzungen von Terminwünschen und anderen Bedingungen des aktuell besten
-Plans zu sehen. Es wird jeweils die Summe der einzelnen Verletzungen angezeigt.
+**Rechts** sind Detailinformationen über die Verstöße gegen Terminwünsche und andere Bedingungen des aktuell besten
+Plans zu sehen. Es wird jeweils die Summe der einzelnen Verstöße angezeigt.
 
-- Ein Spielplan mit **schweren Verletzungen** ist für den Spielbetrieb ungeeignet.
-- Ein Spielplan mit **leichten Verletzungen** kann verwendet werden, berücksichtigt aber nicht alle Terminwünsche der
+- Ein Spielplan mit **schweren Verstößen** ist für den Spielbetrieb ungeeignet.
+- Ein Spielplan mit **leichten Verstößen** kann verwendet werden, berücksichtigt aber nicht alle Terminwünsche der
   Vereine.
 
-## Schwere Verletzungen
+## Schwere Verstöße
 
 <img src="images/schwere-verletzungen.png" align="right" alt="Anzeige der schweren Verletzungen">
 
@@ -129,7 +126,7 @@ Plans zu sehen. Es wird jeweils die Summe der einzelnen Verletzungen angezeigt.
 
 <br clear="right">
 
-## Leichte Verletzungen
+## Leichte Verstöße
 
 <img src="images/leichte-verletzungen.png" align="right" alt="Anzeige der leichten Verletzungen">
 
@@ -147,9 +144,9 @@ Plans zu sehen. Es wird jeweils die Summe der einzelnen Verletzungen angezeigt.
   worden.
 
 - **Hin- und Rückspiel zu eng beisammen**: Zwischen dem Hin- und Rückrundenspiel zweier Mannschaften liegen weniger als
-  90 Tage.
+  die Länge der Halbserie.
 
-- **Schwestermannschaft spielt gleichzeitig** (BTTV, HTTV, BaTTV): Zwei Mannschaften eines Vereins in derselben Liga
+- **Schwestermannschaft spielt gleichzeitig** (BTTV): Zwei Mannschaften eines Vereins in derselben Liga
   spielen am gleichen Tag (bei drei Mannschaften eines Vereins ist ein Spiel der ersten und dritten am selben Tag
   erlaubt).
 
@@ -206,7 +203,7 @@ wählt sie in den Reitern aus, „Liga gesamt“ zeigt wieder alles.
   Marken dahinter (rot = schwer, gelb = leicht, mit Mannschaft und Art des Verstoßes). Mit „Nur gewähltes Team“ und „nur
   Spiele mit Verstößen“ lässt sich die Liste eingrenzen. Fehlt einer Mannschaft an einem Pflichtspieltag ein Spiel,
   erscheint dieser Tag als eigene Zeile. Verstöße ohne Bezug zu einem einzelnen Spiel (z. B. Spielzahl,
-  Heim-Doppeltage, Gerechtigkeitsstrafe) nennt ein Hinweisbalken über der Liste; ein Klick darauf öffnet den Reiter
+  fehlende Heimkoppelspiele, Gerechtigkeitsstrafe) nennt ein Hinweisbalken über der Liste; ein Klick darauf öffnet den Reiter
   „Verstöße“.
 - **Nach Team:** jede Mannschaft mit ihren Spielen (Heim/Gast, Gegner) und ihren Strafpunkten.
 - **Verstöße:** alle Verstöße einzeln, schwere zuerst, gegliedert nach „An Spielen“, „An einem Tag ohne Spiel“, „Für
@@ -254,29 +251,73 @@ verschiedene Abschnitte unterteilt; welche Einstellungen verfügbar sind, hängt
 ![Abschnitt „Gewichtungen“](images/einstellungen-gewichtungen.png)
 
 Durch Verschieben der Regler lässt sich das Verhältnis der einzelnen Bedingungen anpassen: je weiter ein Regler nach
-rechts gezogen wird, desto höher ist das Gewicht dieser Bedingung im Verhältnis zu den anderen.
+rechts gezogen wird, desto höher ist das Gewicht dieser Bedingung im Verhältnis zu den anderen. Ganz links (0) wird die
+Bedingung nicht mehr berücksichtigt und auch nicht mehr als Verstoß angezeigt. Änderungen wirken sofort, auch während
+der Generierung. Welche Zeilen erscheinen, hängt vom Verband ab (in Klammern angegeben); die Verstöße selbst sind oben im
+Abschnitt über die leichten Verstöße beschrieben.
 
-- **Ungleiche Heimspielzahl**: Werte über dem eingestellten zählen als schwere Verletzung.
-  - 0 = gleiche Anzahl in Hin- und Rückrunde bei gerader Mannschaftszahl (5:5) bzw. ein Spiel Unterschied bei ungerader
-    Anzahl (5:4)
-  - 2 = maximal zwei Spiele Unterschied (z. B. 6:4)
+- **Unerwünschte Doppelspieltage** (DTTB, TTVWH): Gewicht für Spiele einer Mannschaft an zwei aufeinanderfolgenden
+  Tagen, wenn sie das nicht wünscht.
 
-- **Heim-/Auswärtsspielabwechslung**: Bei maximal 2 zählt `…HAAH…` oder `…AHHA…` als leichte, `…HAAAH…` oder `…AHHHA…`
-  als schwere Verletzung.
+- **Verwendung von alternativen Heimspieltagen** (HTTV, BaTTV, DTTB): Gewicht für Heimspiele an einem
+  Ausweichspieltag der Mannschaft.
 
-- **Dicht gedrängte Spiele**: Spiele sind „dicht gedrängt“, wenn eine Mindestanzahl von Tagen unterschritten ist oder
-  kein Wochenende zwischen zwei Spielen der Mannschaft liegt.
+- **Nicht erfüllte Auswärtskoppelwünsche** (BTTV, DTTB, TTVWH): Gewicht für nicht erfüllte Auswärtskoppelwünsche.
+  - **Spezialbehandlung für Auswärtskoppelspiele**: Bei Auswärtskoppeln am selben Tag kommen für beide Spiele nur noch
+    Tage in Frage, an denen beide Heimmannschaften zu Hause und die Gastmannschaft auswärts spielen kann. Das erhöht die
+    Chance, dass die Koppelpaarung erfüllt wird, schränkt den Plan aber ein. Die Einstellung lässt sich nur ändern, solange der
+    Generator nicht läuft, und wirkt ab dem nächsten Start.
 
-- **Zu lange Spielpausen**: Angabe der Maximalzahl an Tagen.
+- **Ungleiche Heimspielanzahl**: Gewicht für eine unterschiedliche Zahl von Heimspielen einer Mannschaft in Hin- und
+  Rückrunde. Ein Heimspiel Unterschied ist immer erlaubt (z. B. 5:4).
+  - **Maximaler Unterschied**: Bis zu diesem Unterschied wächst die Strafe langsam (mit dem Quadrat des
+    Unterschieds), darüber ist sie sehr hoch. Bei 2 ist z. B. 6:4 noch vertretbar, 7:3 nicht mehr; bei 0 oder 1
+    gilt schon 6:4 als zu viel.
 
-- **Nichterfüllung von zusammen/im Wechsel mit ist leichte Verletzung**: Aus der schweren Verletzung wird eine leichte,
-  die damit weniger stark berücksichtigt wird.
+- **Optionale Heimkoppelspiele** (BTTV, DTTB, TTVWH): Gewicht für nicht erfüllte optionale Heimkoppelwünsche.
+
+- **Schwestermannschaft spielt gleichzeitig** (BTTV): Gewicht für Spiele zweier Mannschaften eines Vereins in derselben
+  Liga am selben Tag.
+
+- **Hin- und Rückspiel zu eng beisammen**: Gewicht für Hin- und Rückspiel zweier Mannschaften, die zu kurz
+  hintereinander stattfinden.
+
+- **Dicht gedrängte Spiele**: Gewicht für zu kurze Abstände zwischen zwei Spielen einer Mannschaft. Was „zu kurz“
+  ist, wird unter [Spielabstände](#spielabstände) eingestellt (Mindesttage oder ein Wochenende zwischen zwei Spielen).
+
+- **Zu lange Spielpausen**: Gewicht für zu lange Pausen zwischen zwei Spielen einer Mannschaft. Die Höchstzahl an Tagen
+  wird unter [Spielabstände](#spielabstände) eingestellt.
+
+- **Keine Heim-/Auswärtsspielabwechslung**: Gewicht für aufeinanderfolgende Heim- bzw. Auswärtsspiele einer Mannschaft;
+  je länger die Folge, desto höher die Strafe.
+  - **Maximal aufeinanderfolgende gleiche Spiele**: Längere Folgen werden sehr hoch bestraft. Bei 2 sind z. B.
+    `…HAAH…` oder `…AHHA…` noch vertretbar, `…HAAAH…` oder `…AHHHA…` nicht mehr.
+
+- **Kein kompletter letzter Spieltag**: Gewicht für Mannschaften, die am letzten Spieltag einer Runde nicht mehr
+  spielen.
+
+- **Nichterfüllung von zusammen/im Wechsel mit ist leichter Verstoß** (HTTV, BaTTV): Ist der Haken gesetzt, zählt ein
+  nicht erfüllter Wunsch „zusammen mit“ oder „im Wechsel mit“ nur als leichter statt als schwerer Verstoß und wird
+  damit weniger stark berücksichtigt.
+
+- **Spannende Spiele nicht am Ende der Runde** (BaTTV): Gewicht dafür, dass das letzte Spiel einer Mannschaft in einer
+  Runde nicht gegen eine etwa gleich starke Mannschaft stattfindet (siehe
+  [Spannende Spiele nicht am Ende](#spannende-spiele-nicht-am-ende-battv)).
+
+- **Gerechtigkeitsstrafe**: Gewicht dafür, wie ungleich die Strafpunkte auf die Mannschaften verteilt sind (die
+  Standardabweichung der Strafpunkte der einzelnen Mannschaften). Je höher, desto eher verteilt der Generator die
+  Verstöße gleichmäßig, statt einzelne Mannschaften stark zu benachteiligen.
 
 ### Spielabstände
 
 ![Abschnitt „Spielabstände“](images/einstellungen-spielabstaende.png)
 
 - Koppelspiele lassen sich verbieten, auch wenn in den Terminwünschen entsprechende Angaben gemacht wurden.
+- **Wochenende zwischen zwei Spielen**: Ist der Haken gesetzt, gelten zwei Spiele einer Mannschaft in derselben
+  Kalenderwoche als „dicht gedrängt“; sonst zählt die Zahl der Tage dazwischen.
+- **Mindesttage zwischen zwei Spielen**: Liegen weniger Tage zwischen zwei Spielen einer Mannschaft, gelten sie als
+  „dicht gedrängt“ (nur ohne den Haken bei „Wochenende zwischen zwei Spielen“).
+- **Maximaltage zwischen zwei Spielen**: Längere Pausen zählen als „zu lange Spielpausen“.
 - **Minimale Pause zwischen Heim- und Auswärtsspiel**: wird diese Pause zwischen zwei Spielen einer Mannschaft
   unterschritten, zählen die Spiele als „zu viele Spiele an einem Tag“.
 
@@ -289,9 +330,6 @@ kompakter zu machen.
 
 > [!NOTE]
 > Diese Einstellung wird nirgends dauerhaft gespeichert, die Originaldaten aus clickTT werden nicht verändert!
-
-Bei besonders komplexen Terminwünschen findet der Generator oft auch nach mehrstündiger Laufzeit keinen guten
-Spielplan. Für Nachtläufe lässt sich deswegen ein automatischer Neustart einstellen (Abschnitt „Expertenoptionen“).
 
 ### 60km-Regel
 
@@ -350,6 +388,4 @@ angepasst werden.
 
 ## Hinweise
 
-- Es ist nicht garantiert, dass der Generator den bestmöglichen Spielplan findet!
-- Die erzeugten Spielpläne sind aber in der Regel deutlich besser als „per Hand“ erstellte.
-
+Es ist nicht garantiert, dass der Generator den bestmöglichen Spielplan findet! Die erzeugten Spielpläne sind aber in der Regel deutlich besser als „per Hand“ erstellte.
