@@ -357,18 +357,6 @@ Die Terminwünsche werden durch diese Einstellung nicht verändert.
 
 ![Minimalspiele pro Zweimonatsblock](images/einstellungen-minimalspiele-zweimonat.png)
 
-### Expertenoptionen
-
-![Abschnitt „Expertenoptionen“](images/einstellungen-experten.png)
-
-- **Algorithmus:** das Suchverfahren des Generators. Voreingestellt ist „Simulated Annealing“; „Iterierte lokale Suche“
-  und „Genetischer Algorithmus“ sind Alternativen.
-- **Inseln neu starten nach … ohne Verbesserung:** Der Generator sucht parallel auf mehreren „Inseln“. Findet eine
-  Insel in der eingestellten Zeit keinen besseren Plan, beginnt sie von vorn; der beste Spielplan wird dabei **nicht**
-  verworfen (0:00:00 = nie neu starten).
-- **Züge mit zwei Spielen eines Teams am selben Tag verwerfen** (nur Simulated Annealing): verwirft solche Änderungen
-  ohne Bewertung und sucht dafür länger.
-
 ## Spezialfall Jugendligen im BTTV
 
 In den Jugendligen in Bayern werden Vor- und Rückrunde komplett separat geplant. Deswegen kann entweder ein
