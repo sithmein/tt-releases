@@ -1,6 +1,6 @@
 # Der clickTT-Spielplangenerator („Meinl-Generator“)
 
-Bedienungsanleitung, Stand 9. Juni 2025
+Bedienungsanleitung, Stand November 2026 (Version 2.0)
 
 > [!IMPORTANT]
 > Es ist nicht garantiert, dass der Generator absolut fehlerfrei ist. Die erstellten Spielpläne sollten also am Ende
@@ -17,7 +17,7 @@ Bedienungsanleitung, Stand 9. Juni 2025
 - [Anzeigen während der Planung](#anzeigen-während-der-planung)
 - [Schwere Verletzungen](#schwere-verletzungen)
 - [Leichte Verletzungen](#leichte-verletzungen)
-- [Anzeige des besten Spielplans](#anzeige-des-besten-spielplans)
+- [Auswertung des Spielplans](#auswertung-des-spielplans)
 - [Beenden der Generierung](#beenden-der-generierung)
 - [Spielplan abspeichern](#spielplan-abspeichern)
 - [Erweiterte Einstellungen](#erweiterte-einstellungen)
@@ -47,8 +47,6 @@ Meinl-Generator (xml)“). Am besten mit Rechtsklick und „Link/Datei speichern
 verweigern einige Browser den Download oder zerstören die Datei.
 
 ![Download der Terminwünsche in clickTT](images/download-clicktt.png)
-
-![Speichern der Terminwünsche im Browser](images/download-dialog.png)
 
 ## Bedienung
 
@@ -93,7 +91,9 @@ Hauptfenster angezeigt.
 
 - die Anzahl der bereits erzeugten Spielpläne und die Geschwindigkeit des Generators,
 - die **Strafpunkte** des aktuell besten Plans (je weniger, desto besser!),
-- die Laufzeit.
+- die Laufzeit,
+- auf Wunsch („Verlauf der Strafpunkte“) ein Diagramm, wie sich die Strafpunkte des besten Plans im Lauf der Zeit
+  entwickelt haben.
 
 **Rechts** sind Detailinformationen über die Verletzungen von Terminwünschen und anderen Bedingungen des aktuell besten
 Plans zu sehen. Es wird jeweils die Summe der einzelnen Verletzungen angezeigt.
@@ -172,7 +172,8 @@ Plans zu sehen. Es wird jeweils die Summe der einzelnen Verletzungen angezeigt.
 
 Spiele von etwa gleich guten Mannschaften sollen jeweils am Ende der Runde stattfinden. Dazu müssen die Mannschaften in
 den erweiterten Einstellungen (Abschnitt „Vermutete Teamstärken“) nach ihrer Spielstärke sortiert werden. In der
-Spielplanansicht werden dann die Positionen der Mannschaften angezeigt.
+Auswertung des Spielplans (Reiter „Text“, Standardformat) steht dann hinter jeder Mannschaft ihre Position in eckigen
+Klammern.
 
 ![Leichte Verletzungen mit „Spannende Spiele nicht am Ende“](images/leichte-verletzungen-battv.png)
 
@@ -180,18 +181,48 @@ Spielplanansicht werden dann die Positionen der Mannschaften angezeigt.
 
 ![Positionen der Mannschaften im Spielplan](images/spielplan-positionen.png)
 
-## Anzeige des besten Spielplans
+## Auswertung des Spielplans
 
-Bereits während der Generierung kann der aktuell beste Spielplan angezeigt werden („Spielplan anzeigen…“).
+Bereits während der Generierung lässt sich der aktuell beste Spielplan mit „Spielplan anzeigen…“ in einem eigenen
+Fenster ansehen. Es zeigt nicht nur den Plan, sondern zu jedem Verstoß, wo er entsteht und warum.
 
-- Ein Ausrufezeichen vor einer Paarung weist auf eine schwere Verletzung hin.
-- Fehlende Pflichtspiele werden ganz am Ende des Spielplans angezeigt.
-- Die Anzeige des Spielplans kann automatisch aktualisiert werden, und es lassen sich verschiedene Ausgabeformate
-  einstellen.
+![Auswertung des Spielplans, Reiter „Zeitlich“](images/bericht-zeitlich.png)
 
-![Anzeige des besten Spielplans](images/spielplan-anzeige.png)
+**Kopfzeile:** Name der Liga, Strafpunkte, Anzahl der schweren (rot) und leichten (gelb) Verstöße und die Uhrzeit, zu
+der der angezeigte Plan gefunden wurde („Stand“).
 
-![Ausgabeformate und automatische Aktualisierung](images/spielplan-anzeige-optionen.png)
+- Mit **„automatisch aktualisieren“** (Standard) zeigt das Fenster immer den neuesten besten Plan des laufenden
+  Generators an.
+- Ohne diesen Haken bleibt der angezeigte Plan stehen, z. B. um ihn in Ruhe durchzusehen. Ein Hinweisbalken meldet
+  dann, wenn ein besserer Plan vorliegt, und „Jetzt anzeigen“ holt ihn.
+- Wird die Generierung neu gestartet, ist das Fenster leer, bis der erste Plan des neuen Laufs vorliegt.
+
+**Links** stehen alle Mannschaften mit der Anzahl ihrer schweren und leichten Verstöße. Ein Klick auf eine Mannschaft
+wählt sie in den Reitern aus, „Liga gesamt“ zeigt wieder alles.
+
+**Rechts** gibt es vier Reiter:
+
+- **Zeitlich:** alle Spiele nach Datum, mit Heim- und Gastmannschaft. Die Verstöße eines Spiels stehen als farbige
+  Marken dahinter (rot = schwer, gelb = leicht, mit Mannschaft und Art des Verstoßes). Mit „Nur gewähltes Team“ und „nur
+  Spiele mit Verstößen“ lässt sich die Liste eingrenzen. Fehlt einer Mannschaft an einem Pflichtspieltag ein Spiel,
+  erscheint dieser Tag als eigene Zeile. Verstöße ohne Bezug zu einem einzelnen Spiel (z. B. Spielzahl,
+  Heim-Doppeltage, Gerechtigkeitsstrafe) nennt ein Hinweisbalken über der Liste; ein Klick darauf öffnet den Reiter
+  „Verstöße“.
+- **Nach Team:** jede Mannschaft mit ihren Spielen (Heim/Gast, Gegner) und ihren Strafpunkten.
+- **Verstöße:** alle Verstöße einzeln, schwere zuerst, gegliedert nach „An Spielen“, „An einem Tag ohne Spiel“, „Für
+  das Team insgesamt“ und „Für die ganze Liga“. Über „Regel“ lässt sich eine Art von Verstoß auswählen.
+- **Text:** der Spielplan als Text in den Formaten Standardformat, CSV, Benson, XML oder nach Mannschaften sortiert;
+  „In Zwischenablage kopieren“ übernimmt ihn z. B. in eine E-Mail.
+
+**Unten** stehen die Einzelheiten zur ausgewählten Zeile: alle Verstöße des Spiels bzw. der gewählte Verstoß, jeweils
+mit Erklärung (z. B. „21 Tage Pause zum vorherigen Spiel (höchstens 14 gewünscht)“), Strafpunkten und den beteiligten
+Spielen. Ein Klick auf ein Spiel zeigt es im Reiter „Zeitlich“ und hebt die beteiligten Spiele hervor.
+
+![Reiter „Nach Team“](images/bericht-team.png)
+
+![Reiter „Verstöße“](images/bericht-verstoesse.png)
+
+![Reiter „Text“](images/bericht-text.png)
 
 ## Beenden der Generierung
 
@@ -260,8 +291,7 @@ kompakter zu machen.
 > Diese Einstellung wird nirgends dauerhaft gespeichert, die Originaldaten aus clickTT werden nicht verändert!
 
 Bei besonders komplexen Terminwünschen findet der Generator oft auch nach mehrstündiger Laufzeit keinen guten
-Spielplan. Für Nachtläufe lässt sich deswegen ein automatischer Neustart einstellen (der beste Spielplan wird dabei
-**nicht** verworfen).
+Spielplan. Für Nachtläufe lässt sich deswegen ein automatischer Neustart einstellen (Abschnitt „Expertenoptionen“).
 
 ### 60km-Regel
 
@@ -289,6 +319,18 @@ Die Terminwünsche werden durch diese Einstellung nicht verändert.
 
 ![Minimalspiele pro Zweimonatsblock](images/einstellungen-minimalspiele-zweimonat.png)
 
+### Expertenoptionen
+
+![Abschnitt „Expertenoptionen“](images/einstellungen-experten.png)
+
+- **Algorithmus:** das Suchverfahren des Generators. Voreingestellt ist „Simulated Annealing“; „Iterierte lokale Suche“
+  und „Genetischer Algorithmus“ sind Alternativen.
+- **Inseln neu starten nach … ohne Verbesserung:** Der Generator sucht parallel auf mehreren „Inseln“. Findet eine
+  Insel in der eingestellten Zeit keinen besseren Plan, beginnt sie von vorn; der beste Spielplan wird dabei **nicht**
+  verworfen (0:00:00 = nie neu starten).
+- **Züge mit zwei Spielen eines Teams am selben Tag verwerfen** (nur Simulated Annealing): verwirft solche Änderungen
+  ohne Bewertung und sucht dafür länger.
+
 ## Spezialfall Jugendligen im BTTV
 
 In den Jugendligen in Bayern werden Vor- und Rückrunde komplett separat geplant. Deswegen kann entweder ein
@@ -310,6 +352,4 @@ angepasst werden.
 
 - Es ist nicht garantiert, dass der Generator den bestmöglichen Spielplan findet!
 - Die erzeugten Spielpläne sind aber in der Regel deutlich besser als „per Hand“ erstellte.
-- Bei Problemen bitte zuerst an den Landesverband wenden und nur in dringenden Fällen direkt an den Autor unter
-  Thorsten@meinl.bnv-bamberg.de.
 
