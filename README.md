@@ -34,7 +34,7 @@ nötig. Die ZIP-Datei für das eigene Betriebssystem (Windows, macOS, Linux) unt
 - macOS: `Spielplangenerator.app`
 - Linux: `Spielplangenerator.sh`
 
-Alternativ gibt es eine Jar-Datei, die ein installiertes Java 21 oder neuer braucht (Start mit Doppelklick oder
+Alternativ gibt es eine Jar-Datei, die ein installiertes Java 25 oder neuer braucht (Start mit Doppelklick oder
 `java -jar <Datei>.jar`).
 
 ### Terminwünsche herunterladen
