@@ -1,6 +1,6 @@
 # Der clickTT-Spielplangenerator („Meinl-Generator“)
 
-Bedienungsanleitung, Stand November 2026 (Version 2.0)
+Bedienungsanleitung, Stand Dezember 2026 (Version 2.1.2)
 
 > [!IMPORTANT]
 > Es ist nicht garantiert, dass der Generator absolut fehlerfrei ist. Die erstellten Spielpläne sollten also am Ende
@@ -55,7 +55,14 @@ aktiviert oder deaktiviert.
 ![Auswahl des Landesverbands](images/verband-auswaehlen.png)
 
 Im Anschluss müssen die aus clickTT heruntergeladenen **Terminwünsche geladen** werden („Terminwünsche aus Datei
-laden…“). Sind die Terminwünsche inkonsistent, werden Warnungsfenster angezeigt.
+laden…“). Sind die Terminwünsche inkonsistent, werden Warnungsfenster angezeigt. Kann ein Spiel an keinem Tag
+stattfinden, nennt die Fehlermeldung für jeden Heimspieltag den Grund (z. B. ein spielfreier Tag oder ein Wochentag
+trotz des Wunsches, nicht unter der Woche zu spielen).
+
+Beim Laden einer neuen Liga werden alle Einstellungen (Gewichte, erweiterte Einstellungen, Optionen vor dem Start) auf
+die Vorgaben des Verbands und der Datei zurückgesetzt. Mit dem Haken **„aktuelle Einstellungen beibehalten“** im
+Dateiauswahldialog werden stattdessen die Einstellungen der bisher geladenen Liga übernommen, z. B. um mehrere Ligen
+mit denselben angepassten Gewichten zu planen.
 
 > [!TIP]
 > Unter macOS werden im Dateiauswahldialog keine Dateien auf dem „Desktop“ angezeigt. Die Terminwünsche müssen deswegen
@@ -120,6 +127,8 @@ Plans zu sehen. Es wird jeweils die Summe der einzelnen Verstöße angezeigt.
   selben Zeit, als in der Halle durchgeführt werden können.
 
 - **Fehlende Heimkoppelspiele** (BTTV, DTTB, TTVWH): Ein unbedingter Heimkoppelspielwunsch ist nicht erfüllt.
+  Reichen die Heimspiele einer Mannschaft nicht für alle ihre unbedingten Heimkoppeltage, wird schon beim Laden
+  gewarnt; die nicht erfüllbaren Heimkoppeln erscheinen in der Auswertung, zählen aber nicht als Verstoß.
 
 - **Zusammen/im Wechsel mit nicht erfüllt** (HTTV, BaTTV): Ein Wunsch „zusammen mit“ oder „im Wechsel mit“ einer anderen
   Mannschaft ist nicht erfüllt.
@@ -165,7 +174,7 @@ Plans zu sehen. Es wird jeweils die Summe der einzelnen Verstöße angezeigt.
 
 <br clear="right">
 
-### Spannende Spiele nicht am Ende (BaTTV)
+### Spannende Spiele nicht am Ende (HTTV, BaTTV)
 
 Spiele von etwa gleich guten Mannschaften sollen jeweils am Ende der Runde stattfinden. Dazu müssen die Mannschaften in
 den erweiterten Einstellungen (Abschnitt „Vermutete Teamstärken“) nach ihrer Spielstärke sortiert werden. In der
@@ -193,6 +202,8 @@ der der angezeigte Plan gefunden wurde („Stand“).
 - Ohne diesen Haken bleibt der angezeigte Plan stehen, z. B. um ihn in Ruhe durchzusehen. Ein Hinweisbalken meldet
   dann, wenn ein besserer Plan vorliegt, und „Jetzt anzeigen“ holt ihn.
 - Wird die Generierung neu gestartet, ist das Fenster leer, bis der erste Plan des neuen Laufs vorliegt.
+- Wird nur die Vorrunde oder nur die Rückrunde geplant, zeigt das Fenster nur die Spiele dieser Saisonhälfte und
+  die Verstöße an diesen Spielen und Tagen; Verstöße für ein Team insgesamt oder für die ganze Liga entfallen dann.
 
 **Links** stehen alle Mannschaften mit der Anzahl ihrer schweren und leichten Verstöße. Ein Klick auf eine Mannschaft
 wählt sie in den Reitern aus, „Liga gesamt“ zeigt wieder alles.
@@ -200,7 +211,9 @@ wählt sie in den Reitern aus, „Liga gesamt“ zeigt wieder alles.
 **Rechts** gibt es vier Reiter:
 
 - **Zeitlich:** alle Spiele nach Datum, mit Heim- und Gastmannschaft. Die Verstöße eines Spiels stehen als farbige
-  Marken dahinter (rot = schwer, gelb = leicht, mit Mannschaft und Art des Verstoßes). Mit „Nur gewähltes Team“ und „nur
+  Marken dahinter (rot = schwer, gelb = leicht, mit Mannschaft und Art des Verstoßes). Eine violett markierte
+  Anfangszeit bedeutet, dass sich die beiden Spiele einer Auswärtskoppel zeitlich überschneiden (siehe
+  [Spielplan abspeichern](#spielplan-abspeichern)). Mit „Nur gewähltes Team“ und „nur
   Spiele mit Verstößen“ lässt sich die Liste eingrenzen. Fehlt einer Mannschaft an einem Pflichtspieltag ein Spiel,
   erscheint dieser Tag als eigene Zeile. Verstöße ohne Bezug zu einem einzelnen Spiel (z. B. Spielzahl,
   fehlende Heimkoppelspiele, Gerechtigkeitsstrafe) nennt ein Hinweisbalken über der Liste; ein Klick darauf öffnet den Reiter
@@ -235,7 +248,12 @@ verworfen.
 ## Spielplan abspeichern
 
 Der fertige Spielplan wird mit „Spielplan in Datei speichern…“ abgespeichert. Zum Import in clickTT das
-**Benson-Format** auswählen und die Datei anschließend in clickTT unter „Werkzeuge“ importieren.
+**Benson-Format** verwenden (im Dialog bereits vorausgewählt, als Dateiname wird der Name der Terminwünsche ohne
+Endung vorgeschlagen) und die Datei anschließend in clickTT unter „Werkzeuge“ importieren.
+
+Der Generator plant Auswärtskoppeln nur auf passende Tage, die Anfangszeiten übernimmt er aus den Terminwünschen.
+Überschneiden sich dabei die Anfangszeiten der beiden Spiele einer Auswärtskoppel, listet ein Hinweis beim Speichern
+diese Spiele auf. Ihre Anfangszeiten müssen nach dem Import in clickTT von Hand angepasst werden.
 
 ![Speichern im Benson-Format](images/speichern-dialog.png)
 
@@ -300,9 +318,9 @@ Abschnitt über die leichten Verstöße beschrieben.
   nicht erfüllter Wunsch „zusammen mit“ oder „im Wechsel mit“ nur als leichter statt als schwerer Verstoß und wird
   damit weniger stark berücksichtigt.
 
-- **Spannende Spiele nicht am Ende der Runde** (BaTTV): Gewicht dafür, dass das letzte Spiel einer Mannschaft in einer
+- **Spannende Spiele nicht am Ende der Runde** (HTTV, BaTTV): Gewicht dafür, dass das letzte Spiel einer Mannschaft in einer
   Runde nicht gegen eine etwa gleich starke Mannschaft stattfindet (siehe
-  [Spannende Spiele nicht am Ende](#spannende-spiele-nicht-am-ende-battv)).
+  [Spannende Spiele nicht am Ende](#spannende-spiele-nicht-am-ende-httv-battv)).
 
 - **Gerechtigkeitsstrafe**: Gewicht dafür, wie ungleich die Strafpunkte auf die Mannschaften verteilt sind (die
   Standardabweichung der Strafpunkte der einzelnen Mannschaften). Je höher, desto eher verteilt der Generator die
